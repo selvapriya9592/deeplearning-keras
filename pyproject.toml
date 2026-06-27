@@ -1,0 +1,24 @@
+# When you add check-toml to your .pre-commit-config.yaml, this is what happens behind the scenes:
+
+# You modify your pyproject.toml file to change a Ruff setting.
+
+# You run git commit.
+
+# The check-toml hook wakes up, scans your pyproject.toml file, and ensures the formatting is valid.
+
+[tool.ruff]
+# 1. Set the maximum line length (PEP 8 default is 79, many modern teams prefer 88 or 100)
+line-length = 72
+
+# 2. Select which rule categories to enforce
+# E/W = PEP 8 errors/warnings, F = Flake8 (Pyflakes), I = isort (import sorting)
+select = ["E", "W", "F", "I"]
+
+# 3. Explicitly ignore specific rules you find annoying or unhelpful
+ignore = [
+]
+
+[tool.ruff.lint.isort]
+# Automatically group your standard library, third-party, and local imports perfectly
+combine-as-imports = true
+force-single-line = false
